@@ -1,0 +1,15 @@
+<?php
+
+return array (
+  'title'              => 'সরবরাহকারী',
+  'create_deliveryman' => 'ডেলিভারি ম্যান তৈরি করুন',
+  'edit_deliveryman'   => 'ডেলিভারি ম্যান সম্পাদনা করুন',
+  'added_msg'          => 'ডেলিভারি ম্যান সফলভাবে যোগ করা হয়েছে ।',
+  'update_msg'         => 'ডেলিভারি ম্যান সফলভাবে আপডেট করা হয়েছে ।',
+  'delete_msg'         => 'ডেলিভারি ম্যান সফলভাবে মুছে ফেলা হয়েছে ।',
+  'error_msg'          => 'কিছু ভুল হয়েছে ।',
+  'pending_approval'   => 'অনুমোদনের অপেক্ষায়',
+  'pending_approval_list' => 'অনুমোদনের অপেক্ষায় তালিকা',
+  'approved_msg' => 'Deliveryman Approved',
+  'no_pending' => 'No Deliveryman Pending',
+);
