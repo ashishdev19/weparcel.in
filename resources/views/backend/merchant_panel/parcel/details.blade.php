@@ -30,6 +30,13 @@
                     <div class="card">
                         <div class="card-header">
                             <p class="h4">{{ __('invoice.invoice') }} : #{{ @$parcel->invoice_no }}</p>
+                            @if(@$parcel->invoice_file)
+                                <div class="mt-2">
+                                    <a href="{{ asset(@$parcel->invoice_file) }}" target="_blank" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-download"></i> {{ __('parcel.view_invoice_file') }}
+                                    </a>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>

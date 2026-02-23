@@ -76,13 +76,15 @@ class MerchantRepository implements MerchantInterface{
             $merchant->business_name        = $request->business_name;
             $merchant->merchant_unique_id   = $this->generateUniqueID();
 
-            if($request->opening_balance !==""){
+            if($request->opening_balance !== null && $request->opening_balance !== ""){
                 $merchant->current_balance      = $request->opening_balance;
                 $merchant->opening_balance      = $request->opening_balance;
             }
-            if($request->vat !==""){
+            
+            if($request->has('vat') && $request->vat !== null && $request->vat !== ""){
                 $merchant->vat                  = $request->vat;
             }
+            
             $merchant->cod_charges          = $cod_charges;
             $merchant->address              = $request->address;
 
@@ -299,14 +301,15 @@ class MerchantRepository implements MerchantInterface{
 
             // Merchant row
             $merchant->business_name        = $request->business_name;
-            if($request->opening_balance !==""){
+            if($request->opening_balance !== null && $request->opening_balance !== ""){
                 $merchant->current_balance      = $request->opening_balance;
                 $merchant->opening_balance      = $request->opening_balance;
             }
-            ;
-            if($request->vat !==""){
-            $merchant->vat                  = $request->vat;
+            
+            if($request->has('vat') && $request->vat !== null && $request->vat !== ""){
+                $merchant->vat                  = $request->vat;
             }
+            
             $merchant->cod_charges          = $cod_charges;
             $merchant->address              = $request->address;
 
@@ -334,13 +337,21 @@ class MerchantRepository implements MerchantInterface{
             if($request->reference_phone):
                 $merchant->reference_phone       = $request->reference_phone;
             endif; 
-            $merchant->wallet_use_activation  = $request->wallet_use_activation;
+            
+            if($request->has('wallet_use_activation')){
+                $merchant->wallet_use_activation  = $request->wallet_use_activation;
+            }
+            
             $merchant->save();
             DB::commit();
             return true;
         }
         catch (\Exception $e) { 
             DB::rollBack();
+            \Log::error('Merchant update failed: ' . $e->getMessage(), [
+                'merchant_id' => $id,
+                'trace' => $e->getTraceAsString()
+            ]);
             return false;
         }
     }

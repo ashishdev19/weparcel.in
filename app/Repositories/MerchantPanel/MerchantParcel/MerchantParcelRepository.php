@@ -161,6 +161,15 @@ class MerchantParcelRepository implements MerchantParcelInterface {
                 $parcel->quantity               = 1; // Default quantity
             }
             $parcel->invoice_no             = $request->invoice_no;
+            
+            // Handle invoice file upload
+            if($request->hasFile('invoice_file')) {
+                $file = $request->file('invoice_file');
+                $fileName = time() . '_' . $file->getClientOriginalName();
+                $filePath = $file->storeAs('uploads/invoices', $fileName, 'public');
+                $parcel->invoice_file = 'storage/' . $filePath;
+            }
+            
             $parcel->cash_collection        = $request->cash_collection;
             if($request->selling_price){
                 $parcel->selling_price          = $request->selling_price;
@@ -280,7 +289,7 @@ class MerchantParcelRepository implements MerchantParcelInterface {
             
             // Calculate total delivery amount
             $totalCharges = $deliveryCharge + $codAmount + $packagingAmount + $liquidFragileAmount;
-            $vatPercent = 0; // You can add VAT calculation if needed
+            $vatPercent = $merchant->vat ?? 0; // Use merchant's GST percentage
             $vatAmount = ($totalCharges * $vatPercent) / 100;
             $totalWithVat = $totalCharges + $vatAmount;
             $currentPayable = $request->cash_collection - $totalWithVat;
@@ -366,6 +375,18 @@ class MerchantParcelRepository implements MerchantParcelInterface {
             }
             
             $parcel->invoice_no             = $request->invoice_no;
+            
+            // Handle invoice file upload (only if not removing and has new file, or if removing don't copy old)
+            if($request->hasFile('invoice_file')) {
+                $file = $request->file('invoice_file');
+                $fileName = time() . '_' . $file->getClientOriginalName();
+                $filePath = $file->storeAs('uploads/invoices', $fileName, 'public');
+                $parcel->invoice_file = 'storage/' . $filePath;
+            } elseif($request->remove_invoice_file != '1' && $duplicate_parcel->invoice_file) {
+                // Copy the invoice file from original parcel if not removing
+                $parcel->invoice_file = $duplicate_parcel->invoice_file;
+            }
+            
             $parcel->cash_collection        = $request->cash_collection ?? 0;
             
             if($request->selling_price){
@@ -464,7 +485,7 @@ class MerchantParcelRepository implements MerchantParcelInterface {
             
             // Calculate total delivery amount
             $totalCharges = $deliveryCharge + $codAmount + $packagingAmount + $liquidFragileAmount;
-            $vatPercent = 0; // You can add VAT calculation if needed
+            $vatPercent = $merchant->vat ?? 0; // Use merchant's GST percentage
             $vatAmount = ($totalCharges * $vatPercent) / 100;
             $totalWithVat = $totalCharges + $vatAmount;
             $currentPayable = $request->cash_collection - $totalWithVat;
@@ -537,6 +558,32 @@ class MerchantParcelRepository implements MerchantParcelInterface {
             }
             
             $parcel->invoice_no             = $request->invoice_no;
+            
+            // Handle invoice file removal
+            if($request->remove_invoice_file == '1' && $parcel->invoice_file) {
+                // Delete the old file
+                $oldFilePath = public_path($parcel->invoice_file);
+                if(file_exists($oldFilePath)) {
+                    unlink($oldFilePath);
+                }
+                $parcel->invoice_file = null;
+            }
+            
+            // Handle invoice file upload
+            if($request->hasFile('invoice_file')) {
+                // Delete old file if exists
+                if($parcel->invoice_file) {
+                    $oldFilePath = public_path($parcel->invoice_file);
+                    if(file_exists($oldFilePath)) {
+                        unlink($oldFilePath);
+                    }
+                }
+                $file = $request->file('invoice_file');
+                $fileName = time() . '_' . $file->getClientOriginalName();
+                $filePath = $file->storeAs('uploads/invoices', $fileName, 'public');
+                $parcel->invoice_file = 'storage/' . $filePath;
+            }
+            
             $parcel->cash_collection        = $request->cash_collection ?? 0;
             
             if($request->selling_price){
@@ -634,7 +681,7 @@ class MerchantParcelRepository implements MerchantParcelInterface {
             
             // Calculate total delivery amount
             $totalCharges = $deliveryCharge + $codAmount + $packagingAmount + $liquidFragileAmount;
-            $vatPercent = 0; // You can add VAT calculation if needed
+            $vatPercent = $merchant->vat ?? 0; // Use merchant's GST percentage
             $vatAmount = ($totalCharges * $vatPercent) / 100;
             $totalWithVat = $totalCharges + $vatAmount;
             $currentPayable = $request->cash_collection - $totalWithVat;

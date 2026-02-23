@@ -32,7 +32,8 @@ class StoreRequest extends FormRequest
             'status'                => ['required','numeric'],
             'password'              => ['required','min:6'],
             'address'               => ['required','string','max:191'],
-            'payment_period'        => ['numeric']
+            'payment_period'        => ['numeric'],
+            'vat'                   => ['nullable','numeric','min:0','max:100']
 
         ];
     }

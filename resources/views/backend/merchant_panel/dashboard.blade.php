@@ -117,27 +117,30 @@
                 <div class="col-12">
                     <div class="row py-3  ">
                         <div class="col-md-4">
-                            <ul class="list-group mt-2 ">
-                                <li class="list-group-item profile-list-group-item">
-                                    <span class="float-left font-weight-bold">{{ __('dashboard.total_cash_collection') }}
-                                    </span>
-                                    <span class="float-right"> {{ settings()->currency }}{{ $t_cash_collection }}</span>
-                                </li>
-                                <li class="list-group-item profile-list-group-item">
-                                    <span
-                                        class="float-left font-weight-bold">{{ __('dashboard.total_selling_price') }}</span>
-                                    <span class="float-right"> {{ settings()->currency }}{{ $t_selling_price }}</span>
-                                </li>
-                                <li class="list-group-item profile-list-group-item">
-                                    <span class="float-left font-weight-bold">
-                                        {{ __('dashboard.net_profit_ammount') }}</span>
-                                    <span class="float-right">
-                                        {{ settings()->currency }}{{ $t_cash_collection - $t_selling_price }}</span>
-                                </li>
-                            </ul>
+                            <div class="card">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item profile-list-group-item">
+                                        <span class="float-left font-weight-bold">{{ __('dashboard.total_cash_collection') }}
+                                        </span>
+                                        <span class="float-right"> {{ settings()->currency }}{{ $t_cash_collection }}</span>
+                                    </li>
+                                    <li class="list-group-item profile-list-group-item">
+                                        <span
+                                            class="float-left font-weight-bold">{{ __('dashboard.total_selling_price') }}</span>
+                                        <span class="float-right"> {{ settings()->currency }}{{ $t_selling_price }}</span>
+                                    </li>
+                                    <li class="list-group-item profile-list-group-item">
+                                        <span class="float-left font-weight-bold">
+                                            {{ __('dashboard.net_profit_ammount') }}</span>
+                                        <span class="float-right">
+                                            {{ settings()->currency }}{{ $t_cash_collection - $t_selling_price }}</span>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                         <div class="col-md-4">
-                            <ul class="list-group mt-2 ">
+                            <div class="card">
+                                <ul class="list-group list-group-flush">
                                 <li class="list-group-item profile-list-group-item">
                                     <span
                                         class="float-left font-weight-bold">{{ __('dashboard.total_liquid_fragile_amount') }}</span>
@@ -153,10 +156,12 @@
                                     <span class="float-right">{{ settings()->currency }}{{ $t_vat_amount }}</span>
                                 </li>
                             </ul>
+                            </div>
                         </div>
 
-                        <div class=" col-md-4 p-b-2 border-dark">
-                            <ul class="list-group mt-2 ">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <ul class="list-group list-group-flush">
                                 <li class="list-group-item profile-list-group-item">
                                     <span
                                         class="float-left font-weight-bold">{{ __('dashboard.total_delivery_charge') }}</span>
@@ -174,6 +179,7 @@
                                     <span class="float-right">{{ settings()->currency }}{{ $t_delivery_amount }}</span>
                                 </li>
                             </ul>
+                            </div>
                         </div>
                     </div>
                 </div>

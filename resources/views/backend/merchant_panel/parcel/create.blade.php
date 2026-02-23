@@ -158,9 +158,29 @@
                                     </div>
 
                                     <div class="form-group mb-2">
-                                        <label for="invoice_no" class="mb-1">{{ __('parcel.invoice') }}<span class="text-danger">*</span></label>
+                                        <label for="invoice_no" class="mb-1">{{ __('parcel.invoice') }}</label>
                                         <input id="invoice_no" type="text" name="invoice_no" class="form-control" placeholder="{{ __('parcel.enter_invoice_number') }}" value="{{ old('invoice_no') }}">
                                         @error('invoice_no')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div>
+
+                                    <div class="form-group mb-2">
+                                        <label for="invoice_file" class="mb-1">{{ __('parcel.invoice_file') }}</label>
+                                        <div id="file-preview" class="mb-2 d-none" style="display: none;">
+                                            <div class="d-flex align-items-center" style="display: flex; align-items: center; gap: 10px;">
+                                                <small class="text-info me-2">
+                                                    <i class="fas fa-file"></i> 
+                                                    <span id="file-name"></span>
+                                                </small>
+                                                <button type="button" class="btn btn-sm btn-danger" onclick="removeSelectedFile()">
+                                                    <i class="fas fa-times"></i> {{ __('parcel.remove') }}
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <input id="invoice_file" type="file" name="invoice_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" onchange="previewFile(this)">
+                                        <small class="text-muted">Upload invoice (PDF, JPG, PNG - Max 2MB)</small>
+                                        @error('invoice_file')
                                             <small class="text-danger">{{ $message }}</small>
                                         @enderror
                                     </div>
@@ -716,5 +736,39 @@
             
             return true;
         });
+
+        // File preview function
+        function previewFile(input) {
+            if (input.files && input.files[0]) {
+                const fileName = input.files[0].name;
+                const fileSize = input.files[0].size;
+                const maxSize = 2 * 1024 * 1024; // 2MB
+                
+                if (fileSize > maxSize) {
+                    alert('File size exceeds 2MB. Please select a smaller file.');
+                    input.value = '';
+                    const preview = document.getElementById('file-preview');
+                    preview.classList.add('d-none');
+                    preview.style.display = 'none';
+                    return;
+                }
+                
+                document.getElementById('file-name').textContent = fileName;
+                const preview = document.getElementById('file-preview');
+                preview.classList.remove('d-none');
+                preview.style.display = 'block';
+                input.style.display = 'none';
+            }
+        }
+
+        // Remove selected file function
+        function removeSelectedFile() {
+            const fileInput = document.getElementById('invoice_file');
+            fileInput.value = '';
+            fileInput.style.display = 'block';
+            const preview = document.getElementById('file-preview');
+            preview.classList.add('d-none');
+            preview.style.display = 'none';
+        }
     </script>
 @endpush

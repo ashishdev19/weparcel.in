@@ -57,8 +57,8 @@
                                     @enderror
                                 </div>
                                 <div class="form-group">
-                                    <label for="opening_balance">{{ __('levels.gst') }}</label>
-                                    <input id="vat" type="number" name="vat" data-parsley-trigger="change" placeholder="{{ __('placeholder.Enter_gst') }}" autocomplete="off" class="form-control" value="{{old('vat')}}">
+                                    <label for="vat">{{ __('levels.gst') }}</label>
+                                    <input id="vat" type="number" step="0.01" min="0" max="100" name="vat" data-parsley-trigger="change" placeholder="{{ __('placeholder.Enter_gst') }}" autocomplete="off" class="form-control" value="{{old('vat')}}">
                                     @error('vat')
                                     <small class="text-danger mt-2">{{ $message }}</small>
                                     @enderror

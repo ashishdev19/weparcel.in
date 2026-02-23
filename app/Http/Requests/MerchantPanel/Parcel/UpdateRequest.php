@@ -30,7 +30,9 @@ class UpdateRequest extends FormRequest
             'sender_name'       => ['required','string','max:191'],
             'customer_name'     => ['required','string','max:191'],
             'customer_address'  => ['required','string','max:2000'],
-            'customer_phone'    => ['required','string','digits:10'], 
+            'customer_phone'    => ['required','string','digits:10'],
+            'invoice_no'        => ['nullable','string','max:191'],
+            'invoice_file'      => ['nullable','file','mimes:pdf,jpg,jpeg,png','max:2048'],
         ];
     }
 

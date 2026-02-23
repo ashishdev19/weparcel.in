@@ -165,6 +165,27 @@
                                             <small class="text-danger">{{ $message }}</small>
                                         @enderror
                                     </div>
+
+                                    <div class="form-group mb-2">
+                                        <label for="invoice_file" class="mb-1">{{ __('parcel.invoice_file') }}</label>
+                                        @if($parcel->invoice_file)
+                                            <div class="mb-2 d-flex align-items-center" id="current-invoice-display">
+                                                <small class="text-info me-2">
+                                                    <i class="fas fa-file-pdf"></i> 
+                                                    <a href="{{ asset($parcel->invoice_file) }}" target="_blank">{{ __('parcel.view_invoice_file') }}</a>
+                                                </small>
+                                                <button type="button" class="btn btn-sm btn-danger" id="remove-invoice-btn" onclick="removeInvoiceFile()">
+                                                    <i class="fas fa-times"></i> {{ __('parcel.remove') }}
+                                                </button>
+                                                <input type="hidden" name="remove_invoice_file" id="remove_invoice_file" value="0">
+                                            </div>
+                                        @endif
+                                        <input id="invoice_file" type="file" name="invoice_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                        <small class="text-muted">Upload invoice (PDF, JPG, PNG - Max 2MB)</small>
+                                        @error('invoice_file')
+                                            <small class="text-danger">{{ $message }}</small>
+                                        @enderror
+                                    </div>
                                 </div>
 
                                 <!-- Right Column: Additional Details -->
@@ -533,5 +554,13 @@
             
             return true;
         });
+
+        // Remove invoice file function
+        function removeInvoiceFile() {
+            if (confirm('{{ __("parcel.confirm_remove_invoice") }}')) {
+                document.getElementById('remove_invoice_file').value = '1';
+                document.getElementById('current-invoice-display').style.display = 'none';
+            }
+        }
     </script>
 @endpush

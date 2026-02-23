@@ -38,6 +38,7 @@ class StoreRequest extends FormRequest
             'parcel_payment_method' => ['required','numeric','in:1,2'],
             'cash_collection'       => ['required_if:parcel_payment_method,1','numeric','min:0'],
             'invoice_no'            => ['nullable','string','max:191'],
+            'invoice_file'          => ['nullable','file','mimes:pdf,jpg,jpeg,png','max:2048'],
             'note'                  => ['nullable','string','max:500'],
             'length'                => ['nullable','numeric','min:0'],
             'breadth'               => ['nullable','numeric','min:0'],

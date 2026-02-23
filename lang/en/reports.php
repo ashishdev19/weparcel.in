@@ -107,7 +107,7 @@ return [
     'delivered_partial_delivered'          => 'Delivered and Partial Delivered',
     'total_cod_amount'                     => 'Total COD Amount',
     'total_delivery_charge_amount'         => 'Total Delivery Charge Amount',
-    'total_vat_amount'                     => 'Total Vat Amount',
+    'total_vat_amount'                     => 'Total GST Amount',
     'total_profit_amount'                  => 'Total profit_amount',
     'total_account_balance'                => 'Total Account Balance',
     'total_account_opening_balance'        => 'Total Account Opening Balance',

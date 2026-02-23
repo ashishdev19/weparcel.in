@@ -26,7 +26,7 @@ return [
 
     'total_deliverd_'        =>   'Total deliverd',
     'total_return'          =>   'Total return',
-    'total_transit'         =>   'Total transit',
+    'total_transit'         =>   'Total In-transit',
     'total_sales_amount'    =>   'Total sales amount',
     'total_delivery_fees_paid'=> 'Total delivery fees paid',
     'payment_processing'    =>   'Payment processing',
@@ -58,7 +58,7 @@ return [
     'selling_price'          => 'Selling price',
 
     'total_liquid_fragile_amount'  => 'Total liquid fragile amount',
-    'total_vat_amount'             => 'Total vat amount',
+    'total_vat_amount'             => 'Total GST amount',
     'total_delivery_charge'        => 'Total delivery charge',
     'total_cod_amount'             => 'Total cod amount',
     'total_packaging_amount'       => 'Total packaging amount',

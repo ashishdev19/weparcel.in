@@ -65,7 +65,7 @@ return [
     'selling_price'          => ' বিক্রয় মূল্য',
 
     'total_liquid_fragile_amount'  => 'মোট তরল ভঙ্গুর পরিমাণ',
-    'total_vat_amount'             => 'মোট ভ্যাট পরিমাণ',
+    'total_vat_amount'             => 'মোট জিএসটি পরিমাণ',
     'total_delivery_charge'        => 'মোট ডেলিভারি চার্জ',
     'total_cod_amount'             => 'মোট সিওডি পরিমাণ',
     'total_packaging_amount'       => 'মোট প্যাকেজিং পরিমাণ',
@@ -84,7 +84,7 @@ return [
     'all_reports'                  => 'সমস্ত রিপোর্ট',
     'current_balance'              => 'বর্তমান ব্যালেন্স',
     'opening_balance'              => 'খোলার ব্যালেন্স',
-    'vat'                          => 'ভ্যাট',
+    'vat'                          => 'জিএসটি',
     'profit'                       => 'লাভ',
 
     'total'                        => 'মোট',

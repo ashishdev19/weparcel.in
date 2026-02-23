@@ -58,7 +58,7 @@ return [
     'selling_price'          => 'विक्रय मूल्य',
 
     'total_liquid_fragile_amount'  => 'कुल तरल नाजुक राशि',
-    'total_vat_amount'             => 'कुल वैट राशि',
+    'total_vat_amount'             => 'कुल जीएसटी राशि',
     'total_delivery_charge'        => 'कुल डिलीवरी चार्ज',
     'total_cod_amount'             => 'कुल कॉड राशि',
     'total_packaging_amount'       => 'कुल पैकेजिंग राशि',
@@ -75,7 +75,7 @@ return [
     'all_reports'                  => 'सभी रिपोर्ट',
     'current_balance'              => 'वर्तमान शेष',
     'opening_balance'              => 'प्रारंभिक जमा',
-    'vat'                          => 'टब',
+    'vat'                          => 'जीएसटी',
     'profit'                       => 'फायदा',
 
     'total'                        => 'कुल',
